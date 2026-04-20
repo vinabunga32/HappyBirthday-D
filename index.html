@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday</title>
+    <!-- Google Fonts: DM Serif Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <!-- Global Midnight Background -->
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="midnight-glow-1"></div>
+    <div class="midnight-glow-2"></div>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="slide-away-music" loop>
+        <source src="assets/slideaway.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION 0: LOGIN PAGE -->
+    <div id="loginPage" class="section midnight-login">
+
+        <div class="login-card-3d-wrapper" id="loginCardWrapper">
+            <div class="login-card glass-panel midnight-glass group">
+                <!-- Outer glow and beams -->
+                <div class="card-glow-aurora"></div>
+
+                <!-- Logo -->
+                <div class="login-logo-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                        stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </div>
+
+                <h1 class="login-title midnight-title" style="font-size: 1.5rem;">Hey bb, i have smth for you</h1>
+                <p class="login-subtitle midnight-subtitle">Enter your name to continue</p>
+                <div class="input-wrapper" style="margin-top: 20px;">
+                    <input type="text" id="nameInput" placeholder="Enter your name" autocomplete="off"
+                        style="padding-left: 15px; text-align: center;">
+                    <p id="errorText" class="error-text" style="text-align: center;">i think it's not you</p>
+                </div>
+                <button id="loginBtn" class="login-btn midnight-btn">
+                    <span>Enter</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="arrow-icon">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: MEMORY LOADING -> FOCUS -> GIFT BOX -->
+    <div id="giftSection" class="section" style="display: none; transition: opacity 0.8s ease;">
+        <!-- Screen Glitch -->
+        <div id="screenGlitch" class="screen-glitch" style="display: none;"></div>
+
+        <!-- Memory Loading Sequence -->
+        <div id="memoryLoading" class="memory-loading">
+            <p id="memoryText"></p>
+        </div>
+
+        <!-- Focus Transition Dot -->
+        <div id="focusDot" class="focus-dot" style="display: none;"></div>
+
+        <!-- Minimal Gift Box -->
+        <div id="giftBoxContainer" class="new-gift-container" style="display: none;">
+            <div id="giftTextWrapper">
+                <p id="typingText"></p>
+            </div>
+            <div class="gift-box-midnight" id="newGiftBox">
+                <div class="gift-lid-midnight"></div>
+                <div class="gift-body-midnight"></div>
+            </div>
+            <div id="giftLightGlow" class="gift-light-glow"></div>
+
+            <div id="giftChoices" class="gift-choices">
+                <button id="btnMessage" class="choice-btn">Open Message 💌</button>
+                <button id="btnScrapbook" class="choice-btn">Open Scrapbook 📸</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: STANDALONE MESSAGE REVEAL -->
+    <div id="messageSection" class="section"
+        style="display: none; flex-direction: column; z-index: 40; background: rgba(5,5,16,0.95);">
+        <div class="message-envelope">
+            <div id="cinematicLetter" class="cinematic-letter">
+                <p class="letter-line">aku ngga jago bikin kata kata</p>
+                <p class="letter-line">tapi...</p>
+                <p class="letter-line">Terimakasih sudah hadir disini</p>
+                <p class="letter-line">happy birthday sayangg</p>
+            </div>
+        </div>
+        <button id="closeMessageBtn" class="choice-btn"
+            style="margin-top: 40px; opacity: 0; transition: opacity 1s;">Back to Gift Box ✨</button>
+    </div>
+
+    <!-- SECTION 3: 3D SCRAPBOOK EXPERIENCE -->
+    <!-- Initially hidden -->
+    <div id="scrapbookSection" class="section" style="display: none;">
+
+        <!-- Container starts closed (-25% translate) -->
+        <div class="scrapbook-wrapper closed" id="scrapbook">
+
+            <!-- SHEET 1 -->
+            <div class="sheet" id="sheet-1">
+                <!-- Front: Page 1 (Cover) -->
+                <div class="face front cover">
+                    <div class="page-content center-content">
+                        <h1 class="book-title">Happy Birthday</h1>
+                        <p class="book-recipient">Danuku</p>
+                        <!-- Cover tape/ornaments -->
+                        <div class="doodle-star">⭐</div>
+                        <div class="tape t-3"></div>
+                        <div class="doodle-cake">🎂</div>
+                    </div>
+                </div>
+                <!-- Back: Page 2 (Message Reveal) -->
+                <div class="face back">
+                    <div class="page-content scrapbook-grid">
+                        <div class="grid-text text1 emotional-text">it all started...</div>
+                        <div class="polaroid photo photo1">
+                            <div class="tape t-1"></div>
+                            <img src="assets/photo1.jpeg" alt="memory 1">
+                            <p class="caption">first days</p>
+                        </div>
+                        <div class="polaroid photo photo2">
+                            <div class="tape t-2"></div>
+                            <img src="assets/photo2.jpeg" alt="memory 2">
+                            <p class="caption">inii awal kita dekat...</p>
+                        </div>
+                        <div class="doodle-star" style="font-size: 3rem; opacity: 0.1;">⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHEET 2 -->
+            <div class="sheet" id="sheet-2">
+                <!-- Front: Page 3 -->
+                <div class="face front">
+                    <div class="page-content scrapbook-grid">
+                        <div class="grid-text text1 emotional-text">so many <br>memories...</div>
+                        <div class="polaroid photo photo3">
+                            <div class="tape t-1"></div>
+                            <img src="assets/photo3.jpeg" alt="memory 3">
+                            <p class="caption">kecil tapi berarti hehe</p>
+                        </div>
+                        <div class="polaroid photo photo4">
+                            <div class="tape t-2"></div>
+                            <img src="assets/photo4.jpeg" alt="memory 4">
+                            <p class="caption">slowly became a habit</p>
+                        </div>
+                        <div class="doodle-sparkles">✨🌟✨</div>
+                    </div>
+                </div>
+                <!-- Back: Page 4 -->
+                <div class="face back">
+                    <div class="page-content scrapbook-grid">
+                        <div class="polaroid photo photo5">
+                            <div class="tape t-3"></div>
+                            <img src="assets/photo5.jpeg" alt="memory 5">
+                        </div>
+                        <div class="polaroid photo photo6">
+                            <div class="tape t-1"></div>
+                            <img src="assets/photo6.jpeg" alt="memory 6">
+                            <p class="caption">without realizing, you became important</p>
+                        </div>
+                        <div class="doodle-balloon">🎈🎉</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHEET 3 -->
+            <div class="sheet" id="sheet-3">
+                <!-- Front: Page 5 (Overlapping Texts 1) -->
+                <div class="face front">
+                    <div class="page-content scrapbook-grid text-grid">
+                        <div class="scrap-paper paper1">
+                            <div class="tape t-center"></div>
+                            <p class="emotional-text">kayanya aku jarang bilang ini</p>
+                        </div>
+                        <div class="scrap-paper paper2">
+                            <div class="tape t-2"></div>
+                            <p class="emotional-text">tapi setiap momen sama kamu itu berharga banget buat aku</p>
+                        </div>
+                        <div class="doodle-ribbon">🎀</div>
+                    </div>
+                </div>
+                <!-- Back: Page 6 (Overlapping Texts 2) -->
+                <div class="face back">
+                    <div class="page-content scrapbook-grid text-grid">
+                        <div class="scrap-paper paper3">
+                            <div class="tape t-1"></div>
+                            <p class="emotional-text">aku suka semua hal kecil tentang kamu</p>
+                        </div>
+                        <div class="scrap-paper paper4">
+                            <div class="tape t-center"></div>
+                            <p class="emotional-text">aku bersyukur kamu selalu ada buat aku</p>
+                        </div>
+                        <div class="doodle-gift">🎁</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHEET 4 -->
+            <div class="sheet" id="sheet-4">
+                <!-- Front: Page 7 (Final Wish) -->
+                <div class="face front">
+                    <div class="page-content scrapbook-grid">
+                        <div class="scrap-paper paper5">
+                            <div class="tape t-3"></div>
+                            <p class="emotional-text">
+                                aku harap kamu selalu bahagia<br><br>
+                                dan hal baik selalu datang menghampirimu
+                            </p>
+                        </div>
+                        <div class="doodle-confetti">🎊✨</div>
+                    </div>
+                </div>
+                <!-- Back: Page 8 (End Cover) -->
+                <div class="face back end-page">
+                    <div class="page-content center-content">
+                        <h2 class="book-title" style="font-size: 2.8rem;">selamat ulang tahun sayangku</h2>
+                        <div class="doodle-hearts" style="font-size: 4rem; margin-top: 20px;">🤍🎉</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECTION 5: WhatsApp Notification -->
+    <div id="waNotif" class="wa-notif hidden">
+        <div class="wa-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+        </div>
+        <div class="wa-content">
+            <div class="wa-header">
+                <span class="wa-name">sayang</span>
+                <span class="wa-time">now</span>
+            </div>
+            <div class="wa-message">slide away galeri</div>
+            <div class="wa-hint">click me</div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: Slide Away Storytelling Gallery -->
+    <div id="slideAwayGallery" class="section slide-away-section hidden" style="z-index: 50; display: none;">
+        <div class="story-container" id="storyContainer">
+            <div class="story-padding-top" style="height: 40vh;"></div>
+
+            <!-- Scenes (Alternating) -->
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo7.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Slide</span> <span class="word">in</span> <span class="word">baby</span>
+                        <span class="word">together</span> <span class="word">we'll</span> <span class="word">fly</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo8.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">I've</span> <span class="word">tried</span> <span class="word">praying</span>
+                        <span class="word">but</span> <span class="word">I</span> <span class="word">don't</span> <span
+                            class="word">know</span> <span class="word">what</span> <span class="word">you're</span>
+                        <span class="word">saying</span> <span class="word">to</span> <span class="word">me</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo9.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Now</span> <span class="word">that</span> <span class="word">you're</span>
+                        <span class="word">mine</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo10.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">We'll</span> <span class="word">find</span> <span class="word">a</span> <span
+                            class="word">way</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo11.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Of</span> <span class="word">chasing</span> <span class="word">the</span>
+                        <span class="word">sun</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo12.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Let</span> <span class="word">me</span> <span class="word">be</span> <span
+                            class="word">the</span> <span class="word">one</span> <span class="word">who</span> <span
+                            class="word">shines</span> <span class="word">with</span> <span class="word">you</span>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo13.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">In</span> <span class="word">the</span> <span class="word">morning</span>
+                        <span class="word">we</span> <span class="word">don't</span> <span class="word">know</span>
+                        <span class="word">what</span> <span class="word">to</span> <span class="word">do</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo14.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Two</span> <span class="word">of</span> <span class="word">a</span> <span
+                            class="word">kind</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo15.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">We'll</span> <span class="word">find</span> <span class="word">a</span> <span
+                            class="word">way</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo16.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">To</span> <span class="word">do</span> <span class="word">what</span> <span
+                            class="word">we've</span> <span class="word">done</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo17.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Let</span> <span class="word">me</span> <span class="word">be</span> <span
+                            class="word">the</span> <span class="word">one</span> <span class="word">who</span> <span
+                            class="word">shines</span> <span class="word">with</span> <span class="word">you</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo18.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">And</span> <span class="word">we</span> <span class="word">can</span> <span
+                            class="word">slide</span> <span class="word">away</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo19.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Slide</span> <span class="word">away</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene left-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo20.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Slide</span> <span class="word">away</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scene right-photo">
+                <div class="scene-content">
+                    <div class="scene-photo"><img src="assets/photo21.jpeg" alt="memory"></div>
+                    <div class="scene-lyrics">
+                        <span class="word">Away</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-padding-bottom" style="height: 80vh;"></div>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
